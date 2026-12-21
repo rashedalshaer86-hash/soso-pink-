@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffe5f0">
+<title>عالم سماف 🎀</title>
+<style>
+:root{--pink:#f7a8c8;--deep:#c94f87;--pale:#fff4f8;--ink:#713d58;--gold:#f4c96b}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff8fb,#ffe3ef 55%,#fff1f7);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#e98db4 1px,transparent 1px);background-size:24px 24px}
+.wrap{width:min(920px,92%);margin:auto;padding:26px 0 60px;position:relative}
+.hero{text-align:center;padding:32px 18px 24px;border:1px solid #ffd0e2;background:#ffffffbd;border-radius:28px;box-shadow:0 12px 35px #d66d991c}
+.kicker{color:var(--deep);font-weight:800;letter-spacing:.4px}.hero h1{font-size:clamp(2.2rem,8vw,4rem);margin:8px 0;color:#d45b91}.hero p{font-size:1.05rem;line-height:1.9;margin:8px auto;max-width:620px}
+.bow{font-size:2rem;animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(5deg)}}
+.pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}.pill{background:#fff;border:1px solid #ffd0e2;padding:8px 14px;border-radius:99px;font-size:.9rem}
+.panel{background:#fff;border:1px solid #ffd4e5;border-radius:24px;padding:20px;margin-top:18px;box-shadow:0 8px 24px #d66d9914}
+h2{margin:0 0 12px;color:#c94f87;font-size:1.35rem}.muted{color:#9a6d82;font-size:.92rem;line-height:1.8}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.day{border-radius:20px;padding:18px;background:#fff8fb;border:1px solid #ffd4e5}.day.locked{opacity:.72;background:#f8f3f5}.day h3{margin:0 0 7px}.day .date{font-size:.85rem;color:#a36c85}
+button{font:inherit;border:0;border-radius:14px;padding:12px 17px;background:linear-gradient(135deg,#ed8eb6,#d95b91);color:white;font-weight:800;cursor:pointer;box-shadow:0 5px 13px #d95b9130}
+button.secondary{background:#fff;color:#c94f87;border:1px solid #f3b5ce;box-shadow:none}button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#ffe5ef;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#e77aa8;width:0%;transition:.3s}
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.game{background:#fff8fb;border:1px solid #ffd6e6;border-radius:18px;padding:15px;min-height:150px}
+.game h3{font-size:1rem;margin:0 0 8px;color:#b84f7d}.game p{font-size:.9rem;line-height:1.7;margin:6px 0 12px}
+.game button{padding:9px 12px;font-size:.88rem}.game input{width:100%;border:1px solid #efbfd2;border-radius:12px;padding:10px;font:inherit;margin:4px 0 9px;color:var(--ink)}
+.result{font-weight:800;color:#b84f7d;min-height:24px;margin-top:8px;font-size:.88rem}
+.hidden{display:none!important}.center{text-align:center}.big{font-size:2.3rem}.footer{text-align:center;margin:24px 0;color:#a7798e;font-size:.85rem}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#713d58;color:white;padding:10px 16px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none}
+.heart{position:fixed;bottom:-40px;animation:rise 8s linear infinite;opacity:.55;pointer-events:none}@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){.wrap{width:94%}.panel{padding:15px}.hero{padding:26px 13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="bow">🎀 💗 🎀</div>
+ <div class="kicker">هدية صغيرة من راشد</div>
+ <h1>عالم سماف</h1>
+ <p>خلصتي امتحاناتك، وهلأ وقت الفرحة والدلع والمفاجآت!<br>كل يوم إله مرحلة وألعاب وحكاية حلوة.</p>
+ <div class="pills"><span class="pill">🌸 يومين من الفرح</span><span class="pill">🎮 15 لعبة بكل مرحلة</span><span class="pill">🎂 22 ديسمبر</span></div>
+</header>
+
+<section class="panel">
+ <h2>اختاري مرحلتك ✨</h2>
+ <p class="muted">المرحلة الثانية إلها موعدها، وبتنفتح تلقائيًا بتاريخ 22/12 حسب توقيت الأردن.</p>
+ <div class="days">
+  <div class="day">
+   <div class="date">21/12/2026</div><h3>🌷 مرحلة خلصت الامتحانات</h3>
+   <p class="muted">ألعاب خفيفة وقلوب ومفاجآت بمناسبة انتهاء الامتحانات.</p>
+   <button id="todayBtn">افتحي المرحلة الأولى</button>
+  </div>
+  <div class="day locked" id="tomorrowCard">
+   <div class="date">22/12/2026</div><h3>🎂 عيد ميلاد سماف</h3>
+   <p class="muted" id="lockText">مفاجأة عيد الميلاد مخبّاية لحد بكرا 💗</p>
+   <button id="tomorrowBtn" disabled>🔒 لسه شوي</button>
+  </div>
+ </div>
+</section>
+
+<section class="panel hidden" id="stage">
+ <div class="row">
+  <h2 id="stageTitle">🌷 المرحلة الأولى</h2>
+  <span class="muted" id="stageDate"></span>
+ </div>
+ <p class="muted" id="stageIntro">يلا نلعب! كل لعبة إلها نجمة.</p>
+ <div class="progress"><span id="progressBar"></span></div>
+ <p class="muted" id="progressText">0 من 15 لعبة مكتملة</p>
+ <div class="gamegrid" id="games"></div>
+ <div class="panel center hidden" id="finish">
+  <div class="big">🏆💗🎉</div><h2 id="finishTitle">يا سلام يا سماف!</h2>
+  <p id="finishText" class="muted">خلصتي كل ألعاب المرحلة!</p>
+  <p id="letter" class="muted"></p>
+ </div>
+</section>
+<div class="footer">صُنعت بمحبة وابتسامة • من راشد إلى سماف 💗</div>
+</div>
+<div id="toast"></div>
+<script>
+const tz='Asia/Amman';
+function jordanDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+const today='2026-12-21', birthday='2026-12-22';
+let activeStage=1, completed=new Set();
+const $=id=>document.getElementById(id);
+function notify(t){const x=$('toast');x.textContent=t;x.style.opacity=1;setTimeout(()=>x.style.opacity=0,1900)}
+function refreshLock(){
+ const d=jordanDate(),open=d>=birthday;
+ $('tomorrowBtn').disabled=!open;
+ $('tomorrowBtn').textContent=open?'افتحي مفاجأة عيد ميلادك 🎂':'🔒 لسه شوي';
+ $('tomorrowCard').classList.toggle('locked',!open);
+ $('lockText').textContent=open?'اليوم يومك! كل عام وإنتِ بخير يا سماف 💗':'مفاجأة عيد الميلاد مخبّاية لحد 22/12 💗';
+ if(d>birthday) $('todayBtn').textContent='افتحي مرحلة الاحتفال';
+}
+function gameCard(i,title,desc,type,config={}){
+ const div=document.createElement('div');div.className='game';div.id='game'+i;
+ div.innerHTML=`<h3>${i}. ${title}</h3><p>${desc}</p><div class="play"></div><div class="result"></div>`;
+ const play=div.querySelector('.play'),res=div.querySelector('.result');
+ function done(msg='شطورة! كسبتي نجمة ⭐'){if(completed.has(i))return;completed.add(i);res.textContent=msg;[...play.querySelectorAll('button,input')].forEach(x=>x.disabled=true);updateProgress();}
+ function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;play.append(b)}
+ function input(ph,answer,success){const inp=document.createElement('input');inp.placeholder=ph;const b=document.createElement('button');b.textContent='تأكيد';b.onclick=()=>{if(inp.value.trim().toLowerCase()===answer.toLowerCase())done(success||'إجابة صحيحة! ⭐');else res.textContent='جربي كمان مرة 💗'};play.append(inp,b)}
+ if(type==='tap')btn('اضغطي على القلب 💗',()=>done('وصل القلب! 💗'));
+ if(type==='pick')config.options.forEach(o=>btn(o,()=>done('اختيار حلو! ⭐')));
+ if(type==='answer')input(config.ph,config.ans);
+ if(type==='number')btn('اكشفي الرقم 🎲',()=>done('طلع الرقم '+(Math.floor(Math.random()*9)+1)+'! ⭐'));
+ if(type==='memory'){
+  const seq=config.sequence||['💗','🌸','🎀'];let shown=document.createElement('div');shown.textContent=seq.join(' ');shown.style.fontSize='1.5rem';play.append(shown);
+  setTimeout(()=>{if(shown.isConnected)shown.textContent='؟ ؟ ؟'},1600);
+  input('اكتبي الرموز بالترتيب بدون مسافات',seq.join(''));
+ }
+ if(type==='math')input('كم 2 + 3 ؟','5');
+ if(type==='riddle')input('شيء له أسنان ولا يعض؟','مشط');
+ if(type==='compliment')btn('إنتِ شطورة 🌟',()=>done('لأنك فعلًا شطورة!'));
+ if(type==='birthday')btn('ابعتي أمنية لنفسك ✨',()=>done('يا رب تتحقق كل أمنياتك!'));
+ if(type==='sequence'){let n=0;btn('اضغطي 3 مرات '+n+'/3',e=>{});const b=play.querySelector('button');b.onclick=()=>{n++;b.textContent='اضغطي 3 مرات '+n+'/3';if(n===3)done('ثلاث ضغطات متتالية! ⭐')}}
+ if(type==='secret')btn('افتحي الظرف ✉️',()=>{play.innerHTML='<p>إنتِ بتستاهلي الفرح كله يا سماف 💗</p>';done('وصلتك رسالة صغيرة!')});
+ if(type==='yes')btn('أكيد! 💞',()=>done('هيك بدنا!'));
+ return div;
+}
+const day1=[
+['صيد القلوب','اضغطي وخذي أول قلب.','tap'],['اختاري وردتك','أي وردة بتحبي؟','pick',['🌷','🌸','🌹']],['سؤال سريع','كم ناتج 2 + 3؟','math'],['رقم الحظ','اكشفي رقمك اليوم.','number'],['لغز صغير','شيء له أسنان ولا يعض؟','riddle'],['رسالة لطيفة','اضغطي لتوصلك كلمة حلوة.','compliment'],['ذاكرة الألوان','احفظي الرموز واكتبيها بالترتيب.','memory'],['اختاري لون','شو لون الفرحة؟','pick',['💗 وردي','💜 بنفسجي','💛 أصفر']],['ثلاث نقرات','اضغطي الزر ثلاث مرات.','sequence'],['أمنية اليوم','تمني أمنية حلوة.','birthday'],['قلب مخبّى','اضغطي لتجدي القلب.','tap'],['اختيار اليوم','اختاري اللي بيمثلك.','pick',['🌟 نجمة','🦋 فراشة','🎀 فيونكة']],['قلب أم وردة؟','اختاري مفاجأتك.','pick',['💗 قلب','🌸 وردة']],['ظرف سري','افتحي رسالتك.','secret'],['آخر نجمة','جاهزة لآخر لعبة؟','yes']
+];
+const day2=[
+['شمعة الأمنيات','اضغطي لتضيئي شمعة عيد ميلادك.','tap'],['تاج الأميرة','اختاري تاجك.','pick',['👑 ذهبي','💗 وردي','✨ فضي']],['لغز عيد الميلاد','كم يوم بالأسبوع؟','answer','اكتبي الرقم','7'],['هدية الحظ','افتحي هديتك العشوائية.','number'],['وردة لسماف','اختاري وردتك.','pick',['🌹','🌷','🌸']],['اختبار سريع','كم 10 - 4؟','answer','اكتبي الناتج','6'],['ذكرى حلوة','احفظي الرموز بالترتيب.','memory'],['أمنية جديدة','اضغطي لتتمني أمنية.','birthday'],['ثلاث أمنيات','ثلاث ضغطات وكل ضغطة أمنية.','sequence'],['لون عيدك','اختاري لون اليوم.','pick',['🎀 وردي','💛 ذهبي','💜 ليلكي']],['قلب كبير','خذي قلب عيد الميلاد.','tap'],['اختاري كعكتك','أي كعكة تختارين؟','pick',['🍰','🎂','🧁']],['رسالة سرية','افتحي الظرف.','secret'],['سؤال لطيف','مين نجمة اليوم؟','pick',['سماف طبعًا ⭐']],['المفاجأة الأخيرة','كل عام وإنتِ بخير!','yes']
+];
+function launch(n){
+ activeStage=n;completed=new Set();$('stage').classList.remove('hidden');$('finish').classList.add('hidden');
+ $('stageTitle').textContent=n===1?'🌷 المرحلة الأولى: خلصت الامتحانات':'🎂 المرحلة الثانية: عيد ميلاد سماف';
+ $('stageDate').textContent=n===1?'21/12/2026':'22/12/2026';
+ $('stageIntro').textContent=n===1?'يلا نحتفل بإنجازك! كل لعبة بتعطيكي نجمة.':'اليوم يومك يا سماف! استمتعي بمفاجآت عيد ميلادك.';
+ const list=n===1?day1:day2,root=$('games');root.innerHTML='';
+ list.forEach((g,i)=>root.append(gameCard(i+1,g[0],g[1],g[2],g[2]==='pick'?{options:g[3]}:g[2]==='answer'?{ph:g[3],ans:g[4]}:{})));
+ $('stage').scrollIntoView({behavior:'smooth'});
+}
+function updateProgress(){
+ $('progressBar').style.width=(completed.size/15*100)+'%';$('progressText').textContent=completed.size+' من 15 لعبة مكتملة';
+ if(completed.size===15){$('finish').classList.remove('hidden');$('finishTitle').textContent=activeStage===1?'يا سلام يا بطلة! 🌷':'كل عام وإنتِ بخير يا سماف! 🎂';$('finishText').textContent=activeStage===1?'مبروك انتهاء الامتحانات! تستاهلي الراحة والفرح.':'يا رب تكون سنتك الجديدة مليانة فرح ونجاح وأيام حلوة.';$('letter').textContent=activeStage===1?'من راشد: فخور فيكي وبكل تعبك، وإن شاء الله الجاي أحلى وأجمل. 💗':'من راشد إلى سماف: كل عام وإنتِ بخير، بتمنالك سنة حلوة تشبه قلبك وتحققي فيها كل اللي بتتمنيه. 💗';}
+}
+$('todayBtn').onclick=()=>launch(1);
+$('tomorrowBtn').onclick=()=>{if(jordanDate()>=birthday)launch(2);else notify('مفاجأة بكرا، اصبري شوي 🎀')};
+refreshLock();setInterval(refreshLock,60000);
+for(let i=0;i<7;i++){let h=document.createElement('div');h.className='heart';h.textContent=['💗','🎀','🌸'][i%3];h.style.left=(8+i*14)+'%';h.style.animationDelay=(i*.9)+'s';document.body.append(h)}
+</script>
+</body></html>
